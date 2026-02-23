@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
+import net.protsenko.banking.bankaccounting.domain.model.Transaction;
 
 @Entity
 @Getter
@@ -12,7 +13,7 @@ import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
 @NoArgsConstructor
 public class TransactionCreateEvent extends AbstractEvent {
 
-    public TransactionCreateEvent(Object payload) {
+    public TransactionCreateEvent(Transaction payload) {
         super(null, EventType.TRANSACTION_CREATE, payload);
     }
 

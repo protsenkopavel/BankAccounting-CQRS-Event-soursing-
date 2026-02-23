@@ -1,0 +1,22 @@
+package net.protsenko.banking.bankaccounting.service.card.impl;
+
+import lombok.RequiredArgsConstructor;
+import net.protsenko.banking.bankaccounting.domain.exception.ResourceNotFoundException;
+import net.protsenko.banking.bankaccounting.domain.model.Card;
+import net.protsenko.banking.bankaccounting.repository.CardRepository;
+import net.protsenko.banking.bankaccounting.service.card.CardQueryService;
+import org.springframework.stereotype.Service;
+
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class CardQueryServiceImpl implements CardQueryService {
+    private final CardRepository cardRepository;
+
+    @Override
+    public Card getById(UUID id) {
+        return cardRepository.findById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+    }
+}

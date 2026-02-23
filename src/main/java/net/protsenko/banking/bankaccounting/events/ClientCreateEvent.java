@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
+import net.protsenko.banking.bankaccounting.domain.model.Client;
 
 @Entity
 @Getter
@@ -12,7 +13,7 @@ import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
 @NoArgsConstructor
 public class ClientCreateEvent extends AbstractEvent {
 
-    public ClientCreateEvent(Object payload) {
+    public ClientCreateEvent(Client payload) {
         super(null, EventType.CLIENT_CREATE, payload);
     }
 

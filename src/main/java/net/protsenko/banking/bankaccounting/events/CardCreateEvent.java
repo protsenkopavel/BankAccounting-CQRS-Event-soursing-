@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
+import net.protsenko.banking.bankaccounting.domain.model.Card;
 
 @Entity
 @Getter
@@ -12,7 +13,7 @@ import net.protsenko.banking.bankaccounting.domain.aggregate.Aggregate;
 @NoArgsConstructor
 public class CardCreateEvent extends AbstractEvent {
 
-    public CardCreateEvent(Object payload) {
+    public CardCreateEvent(Card payload) {
         super(null, EventType.CARD_CREATE, payload);
     }
 
