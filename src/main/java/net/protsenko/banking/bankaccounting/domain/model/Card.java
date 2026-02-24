@@ -34,4 +34,8 @@ public class Card {
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Account account;
+
+    public Card(Account account) {
+        this.account = account;
+    }
 }

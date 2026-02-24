@@ -21,7 +21,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void register(Client client) {
-        if (clientService.existsByUserName(client.getUsername())) {
+        if (clientService.existsByUsername(client.getUsername())) {
             throw new ResourceAlreadyExistsException();
         }
         client.setPassword(client.getPassword());

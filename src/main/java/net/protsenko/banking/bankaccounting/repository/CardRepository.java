@@ -8,4 +8,5 @@ import java.util.UUID;
 
 @Repository
 public interface CardRepository extends JpaRepository<Card, UUID> {
+    boolean existsByNumberAndDate(String number, String date);
 }
