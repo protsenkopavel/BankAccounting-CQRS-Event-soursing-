@@ -7,4 +7,6 @@ import net.protsenko.banking.bankaccounting.service.QueryService;
 public interface ClientService
         extends QueryService<Client>, CommandService<Client> {
     boolean existsByUsername(String username);
+
+    Client getClientByUsername(String username);
 }

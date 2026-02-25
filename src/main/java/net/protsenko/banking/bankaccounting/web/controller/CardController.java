@@ -26,7 +26,7 @@ public class CardController {
         cardService.createByClientId(uuid);
     }
 
-    @GetMapping("/{id")
+    @GetMapping("/{id}")
     public CardDTO getById(@PathVariable UUID id) {
         Card card = cardService.getById(id);
         return cardMapper.toDTO(card);

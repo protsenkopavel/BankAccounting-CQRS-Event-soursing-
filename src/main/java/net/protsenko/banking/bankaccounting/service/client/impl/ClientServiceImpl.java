@@ -26,6 +26,11 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
+    public Client getClientByUsername(String username) {
+        return clientQueryService.getClientByUsername(username);
+    }
+
+    @Override
     public boolean existsByUsername(String username) {
         return clientQueryService.existsByUsername(username);
     }

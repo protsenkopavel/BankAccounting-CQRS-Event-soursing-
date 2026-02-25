@@ -38,7 +38,7 @@ public class ClientController {
         return cardMapper.toDTO(client.getCards());
     }
 
-    @GetMapping("/{id}/cards")
+    @GetMapping("/{id}/accounts")
     public AccountDTO getAccountById(@PathVariable UUID id) {
         Client client = clientService.getById(id);
         return accountMapper.toDTO(client.getAccount());
