@@ -7,6 +7,7 @@ import net.protsenko.banking.bankaccounting.service.transaction.TransactionServi
 import net.protsenko.banking.bankaccounting.web.dto.OnCreate;
 import net.protsenko.banking.bankaccounting.web.dto.TransactionDTO;
 import net.protsenko.banking.bankaccounting.web.dto.mapper.TransactionMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,18 +22,20 @@ public class TransactionController {
     private final TransactionMapper transactionMapper;
 
     @PostMapping
-    public void create(@RequestBody @Validated(OnCreate.class) TransactionDTO transactionDTO) {
+    @PreAuthorize("@ssi.canAccessCard(#dto.from)")
+    public void create(@RequestBody @Validated(OnCreate.class) TransactionDTO dto) {
         if (!cardService.exitsByNumberAndDate(
-                transactionDTO.getTo().getNumber(),
-                transactionDTO.getTo().getDate()
+                dto.getTo().getNumber(),
+                dto.getTo().getDate()
         )) {
             throw new IllegalStateException("Card numbers and/or date");
         }
-        Transaction transaction = transactionMapper.fromDTO(transactionDTO);
+        Transaction transaction = transactionMapper.fromDTO(dto);
         transactionService.create(transaction);
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("@ssi.canAccessTransaction(#id)")
     public TransactionDTO getById(@PathVariable UUID id) {
         Transaction transaction = transactionService.getById(id);
         return transactionMapper.toDTO(transaction);
